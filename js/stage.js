@@ -22,7 +22,7 @@ import { clamp } from './util.js';
 
 const MIN_CONVERGENCE = 0.6; // metres; comfort floor for the zero-disparity plane
 const POP = 1.0; // convergence = camera-to-player distance: the car sits on the glass, the city recedes
-const MAX_EYE_W = 2560; // per-eye backing-store cap: an 8K panel's ~3700 px eyes are more than the weave shows
+const MAX_EYE_W = 3840; // per-eye backing-store cap: an 8K panel's eyes are ~3744 px wide, so this is full resolution there (?res=<px> lowers it)
 
 /**
  * Film grade, run on the display-referred image after tone mapping: a gentle S-curve, teal

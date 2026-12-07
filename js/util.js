@@ -38,7 +38,7 @@ export function cyl(rt, rb, h, material, seg = 20) {
  * woven view each label sits at its own depth next to what it names. `set(text)` redraws it.
  */
 export function label(text, o = {}) {
-  const size = o.size ?? 56;
+  const size = (o.size ?? 56) * 2; // drawn at 2x so labels stay crisp on an 8K panel
   const pad = size * 0.45;
   const cv = document.createElement('canvas');
   const ctx = cv.getContext('2d');

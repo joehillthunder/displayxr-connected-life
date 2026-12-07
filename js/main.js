@@ -56,6 +56,7 @@ const OVERVIEW_FEATURES = [
 const stage = new Stage($('#scene'));
 if (!Q.has('lite')) stage.post = { enabled: true, samples: 4, strength: 0.55, radius: 0.45, threshold: 0.82, grade: true };
 if (Q.has('depth')) stage.setDepth(+Q.get('depth'));
+if (Q.has('res')) stage.maxEyeW = +Q.get('res');
 const fx = new FX(stage.scene);
 const districtDefs = CHAPTERS.filter((c) => c.center);
 const world = buildWorld(stage.scene, fx, districtDefs);

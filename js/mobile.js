@@ -27,7 +27,7 @@ export class Mobile {
     this.phone = new THREE.Group(); this.phone.position.set(0, 7.0, -0.5); this.phone.rotation.x = -0.1; g.add(this.phone);
     const body = new THREE.Mesh(new RoundedBoxGeometry(6.2, 12.4, 0.55, 6, 0.7), mat(0x1b1f2b, { rough: 0.25, metal: 0.7 }));
     body.castShadow = true; this.phone.add(body);
-    const cv = document.createElement('canvas'); cv.width = SW; cv.height = SH;
+    const cv = document.createElement('canvas'); cv.width = SW * 2; cv.height = SH * 2; // 2x backing store for an 8K panel
     this.ctx = cv.getContext('2d');
     this.tex = new THREE.CanvasTexture(cv); this.tex.colorSpace = THREE.SRGBColorSpace; this.tex.anisotropy = 8;
     const screenGeo = new RoundedBoxGeometry(5.8, 12.0, 0.02, 4, 0.55);
@@ -35,7 +35,7 @@ export class Mobile {
     const screen = new THREE.Mesh(new THREE.PlaneGeometry(5.8, 12.0), new THREE.MeshBasicMaterial({ map: this.tex, toneMapped: false }));
     screen.position.z = 0.285; this.phone.add(screen);
     screenGeo.dispose();
-    const island = new THREE.Mesh(new RoundedBoxGeometry(1.4, 0.36, 0.04, 3, 0.17), new THREE.MeshBasicMaterial({ color: 0x000000 }));
+    const island = new THREE.Mesh(new RoundedBoxGeometry(0.95, 0.32, 0.04, 3, 0.15), new THREE.MeshBasicMaterial({ color: 0x000000 }));
     island.position.set(0, 5.55, 0.3); this.phone.add(island);
     const stand = box(1.6, 0.7, 1.6, mat(0x2a3350, { metal: 0.5, rough: 0.3 }), 0, 0.95, -0.6); g.add(stand);
 
@@ -92,14 +92,15 @@ export class Mobile {
   // ── screen ────────────────────────────────────────────────────────────────
   drawScreen(t) {
     const c = this.ctx, M = this.mode;
+    c.setTransform(2, 0, 0, 2, 0, 0);
     const bg = c.createLinearGradient(0, 0, SW, SH);
     bg.addColorStop(0, '#16123a'); bg.addColorStop(0.55, '#0b2a5a'); bg.addColorStop(1, '#06545e');
     c.fillStyle = bg; c.fillRect(0, 0, SW, SH);
     // status bar
     c.fillStyle = '#fff'; c.font = '600 30px Segoe UI'; c.textBaseline = 'middle';
     c.fillText('9:41', 40, 50);
-    c.textAlign = 'right'; c.fillText('100%', SW - 36, 50); c.fillText('5G', SW - 210, 50); c.textAlign = 'left';
-    for (let i = 0; i < 4; i++) c.fillRect(SW - 196 + i * 14, 62 - (i + 1) * 6, 9, (i + 1) * 6);
+    c.textAlign = 'right'; c.fillText('100%', SW - 36, 50); c.fillText('5G', SW - 172, 50); c.textAlign = 'left';
+    for (let i = 0; i < 4; i++) c.fillRect(SW - 160 + i * 12, 62 - (i + 1) * 6, 9, (i + 1) * 6);
 
     if (M.speed >= 0) {
       const v = this.speed;

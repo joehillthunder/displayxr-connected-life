@@ -41,7 +41,7 @@ export class Home {
     g.add(box(3.0, 0.45, 1.0, mat(0x2b6cff, { rough: 0.9 }), 0.6, 0.52, -0.9));
     g.add(box(3.0, 0.7, 0.3, mat(0x2b6cff, { rough: 0.9 }), 0.6, 0.9, -0.45));
     g.add(box(1.4, 0.35, 0.8, WOOD, 0.6, 0.47, -2.2));
-    const cv = document.createElement('canvas'); cv.width = 384; cv.height = 216;
+    const cv = document.createElement('canvas'); cv.width = 768; cv.height = 432;
     this.tvCtx = cv.getContext('2d'); this.tvTex = new THREE.CanvasTexture(cv); this.tvTex.colorSpace = THREE.SRGBColorSpace;
     this.tvMat = new THREE.MeshBasicMaterial({ map: this.tvTex, color: 0x222222 });
     const tv = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 1.46), this.tvMat); tv.position.set(0.6, 1.9, -4.44); g.add(tv);
@@ -109,6 +109,7 @@ export class Home {
 
   drawTV(on, t = 0) {
     const c = this.tvCtx;
+    c.setTransform(2, 0, 0, 2, 0, 0);
     if (!on) { c.fillStyle = '#05060a'; c.fillRect(0, 0, 384, 216); this.tvTex.needsUpdate = true; return; }
     const gr = c.createLinearGradient(0, 0, 384, 216);
     gr.addColorStop(0, '#2b1b6b'); gr.addColorStop(1, '#ff5c8a');

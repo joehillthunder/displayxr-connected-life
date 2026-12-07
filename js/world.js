@@ -17,7 +17,7 @@ export function buildWorld(scene, fx, districts) {
   const sun = new THREE.DirectionalLight(0xfff1e0, 2.6);
   sun.position.set(-30, 60, 40);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.mapSize.set(4096, 4096);
   Object.assign(sun.shadow.camera, { left: -62, right: 62, top: 62, bottom: -62, near: 10, far: 160 });
   sun.shadow.bias = -0.0004;
   sun.shadow.normalBias = 0.03;
