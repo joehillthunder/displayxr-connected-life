@@ -1,0 +1,8 @@
+{
+  "id": "connected-life",
+  "title": "Connected Life 3D",
+  "wing": "media",
+  "blurb": "An e& innovation concept tour in glasses-free 3D: one 5G, AI and cloud network running a robot factory, connected cars, a smart home and a phone whose AR leaps out of the screen.",
+  "status": "live",
+  "sdk": { "three": "0.161.0", "@displayxr/inline3d": "1.45.1" }
+}

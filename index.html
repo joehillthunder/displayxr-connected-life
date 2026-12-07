@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connected Life 3D: e& innovation concept</title>
+<meta name="description" content="An unofficial concept demo, in glasses-free 3D, of what one 5G, AI and cloud network enables across robotics, connected cars, smart homes and mobile.">
+<style>
+  :root { --c: #36f1ff; --ink: #060a18; --fs: clamp(14px, 0.95vw, 30px); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--ink); color: #fff; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; font-size: var(--fs); }
+  #scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+  .hidden { display: none !important; }
+  button { font: inherit; color: #fff; cursor: pointer; }
+
+  /* title */
+  #title { position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.2em; text-align: center;
+    background: radial-gradient(ellipse at 50% 110%, rgba(54,241,255,.25), transparent 60%), radial-gradient(ellipse at 50% -20%, rgba(255,92,138,.25), transparent 55%), rgba(6,10,24,.62); }
+  #title .eyebrow { letter-spacing: .35em; text-transform: uppercase; font-size: .85em; color: #9fe8ff; }
+  #title h1 { margin: 0; font-weight: 800; font-size: min(10vw, 6.4em); line-height: .95; letter-spacing: -.02em;
+    background: linear-gradient(90deg, #ff7a2f, #ffc24b 30%, #7cff6b 55%, #36f1ff 75%, #ff5c8a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  #title h1 small { display: block; font-size: .32em; font-weight: 600; letter-spacing: .02em; color: #fff; -webkit-text-fill-color: #fff; margin-top: .5em; }
+  #title p { max-width: 40em; font-size: 1.2em; opacity: .9; margin: 0; line-height: 1.45; }
+  .pillars { display: flex; gap: .8em; flex-wrap: wrap; justify-content: center; }
+  .pillars span { border: 1px solid rgba(255,255,255,.25); border-radius: 2em; padding: .35em 1em; background: rgba(255,255,255,.05); }
+  .pillars i { display: inline-block; width: .6em; height: .6em; border-radius: 50%; margin-right: .5em; vertical-align: .05em; }
+  .cta { display: flex; gap: 1em; }
+  .cta button { border-radius: 2.5em; padding: .8em 2em; font-weight: 700; font-size: 1.1em; border: 2px solid rgba(255,255,255,.55); background: rgba(255,255,255,.06); }
+  .cta button.primary { border-color: transparent; background: linear-gradient(90deg, #36f1ff, #2b6cff); color: #031024; box-shadow: 0 0 2em rgba(54,241,255,.45); }
+  .cta button:hover { transform: translateY(-1px); }
+  #title .auto { font-size: .85em; opacity: .6; }
+
+  /* panel */
+  #ui { position: fixed; inset: 0; pointer-events: none; z-index: 10; }
+  #panel { pointer-events: auto; position: absolute; left: 1.6em; top: 1.6em; width: 25em; max-height: calc(100% - 7.5em); overflow: auto;
+    background: linear-gradient(180deg, rgba(10,16,38,.86), rgba(8,12,28,.8)); border: 1px solid rgba(255,255,255,.12); border-top: 3px solid var(--c);
+    border-radius: 1em; padding: 1.3em 1.4em; backdrop-filter: blur(10px); box-shadow: 0 1em 3em rgba(0,0,0,.45); }
+  #kicker { color: var(--c); text-transform: uppercase; letter-spacing: .22em; font-size: .78em; font-weight: 700; }
+  #ptitle { margin: .3em 0 .4em; font-size: 1.75em; line-height: 1.1; font-weight: 800; }
+  #pbody { margin: 0 0 1em; opacity: .85; line-height: 1.45; }
+  #features { display: flex; flex-direction: column; gap: .6em; }
+  .feat { text-align: left; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); border-radius: .8em; padding: .7em .9em; transition: background .2s, border-color .2s; }
+  .feat:hover { background: rgba(255,255,255,.1); border-color: var(--c); }
+  .fhead { display: flex; align-items: center; gap: .6em; }
+  .num { width: 1.6em; height: 1.6em; border-radius: 50%; display: grid; place-items: center; font-size: .8em; font-weight: 800; background: rgba(255,255,255,.12); }
+  .ft { flex: 1; font-weight: 700; font-size: 1.05em; }
+  .play { color: var(--c); font-size: .9em; }
+  .fx { font-size: .88em; opacity: .78; line-height: 1.4; margin-top: .35em; display: none; }
+  .stat { display: none; align-items: baseline; gap: .5em; margin-top: .55em; font-size: .85em; }
+  .stat b { color: var(--c); font-size: 1.5em; }
+  .stat i { margin-left: auto; opacity: .45; font-size: .8em; }
+  .bar { height: 3px; background: rgba(255,255,255,.1); border-radius: 2px; margin-top: .6em; overflow: hidden; display: none; }
+  .bar > div { height: 100%; width: 0; background: var(--c); }
+  .feat.on { background: rgba(255,255,255,.1); border-color: var(--c); box-shadow: 0 0 1.4em -0.4em var(--c); }
+  .feat.on .num { background: var(--c); color: #061020; }
+  .feat.on .fx, .feat:hover .fx { display: block; }
+  .feat.on .stat { display: flex; }
+  .feat.on .bar { display: block; }
+
+  /* nav */
+  #nav { pointer-events: auto; position: absolute; left: 50%; bottom: 1.3em; transform: translateX(-50%); display: flex; align-items: center; gap: .6em;
+    background: rgba(8,12,28,.8); border: 1px solid rgba(255,255,255,.14); border-radius: 3em; padding: .45em .6em; backdrop-filter: blur(10px); white-space: nowrap; }
+  #chapters { display: flex; gap: .3em; }
+  .chip { border: 1px solid transparent; background: transparent; border-radius: 2em; padding: .45em 1em; font-weight: 600; opacity: .8; }
+  .chip .dot { display: inline-block; width: .6em; height: .6em; border-radius: 50%; background: var(--c); margin-right: .5em; vertical-align: .05em; box-shadow: 0 0 .6em var(--c); }
+  .chip:hover { opacity: 1; background: rgba(255,255,255,.07); }
+  .chip.on { opacity: 1; border-color: var(--c); background: rgba(255,255,255,.08); }
+  .sep { width: 1px; height: 1.6em; background: rgba(255,255,255,.2); }
+  #tour { border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.06); border-radius: 2em; padding: .45em 1.1em; font-weight: 700; }
+  #tour.on { background: linear-gradient(90deg, #36f1ff, #2b6cff); color: #031024; border-color: transparent; }
+  #nav label { font-size: .8em; opacity: .75; display: flex; align-items: center; gap: .4em; }
+  #depth { width: 6em; accent-color: #36f1ff; }
+  #mode { border: 1px solid rgba(255,255,255,.3); background: transparent; border-radius: 2em; padding: .45em .9em; font-weight: 700; }
+
+  #foot { position: absolute; right: 1.4em; bottom: .6em; font-size: .7em; opacity: .5; max-width: 34em; text-align: right; }
+  #help { position: absolute; right: 1.6em; top: 1.4em; font-size: .78em; opacity: .55; text-align: right; line-height: 1.5; }
+  #loading { position: fixed; bottom: 1.2em; left: 50%; transform: translateX(-50%); z-index: 30; opacity: .7; }
+  @media (max-width: 900px) {
+    #panel { width: auto; right: 1em; left: 1em; top: 1em; max-height: 45%; }
+    #nav { bottom: .6em; max-width: calc(100% - 1em); overflow-x: auto; }
+    #help, #foot { display: none; }
+  }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/",
+    "@displayxr/inline3d": "https://cdn.jsdelivr.net/npm/@displayxr/inline3d@1.45.1/js/inline3d.js",
+    "@displayxr/inline3d/three": "https://cdn.jsdelivr.net/npm/@displayxr/inline3d@1.45.1/js/inline3d-three.js"
+  }
+}
+</script>
+</head>
+<body>
+<canvas id="scene"></canvas>
+
+<div id="title">
+  <div class="eyebrow">Concept demo · glasses-free 3D</div>
+  <h1>Connected Life<small>What one network can do for e& customers</small></h1>
+  <p>Robots steered from another city, cars that see around corners, homes that run themselves and phones that put the world in your hand, all on one 5G, AI and cloud network.</p>
+  <div class="pillars">
+    <span><i style="background:#ff7a2f"></i>Robotics</span>
+    <span><i style="background:#ffc24b"></i>Connected Cars</span>
+    <span><i style="background:#7cff6b"></i>Smart Home</span>
+    <span><i style="background:#ff5c8a"></i>Mobile</span>
+  </div>
+  <div class="cta">
+    <button id="start" class="primary">▶ Start the tour</button>
+    <button id="explore">Explore on my own</button>
+  </div>
+  <div class="auto">The tour starts by itself in a few seconds.</div>
+</div>
+
+<div id="ui" class="hidden">
+  <div id="panel">
+    <div id="kicker"></div>
+    <h2 id="ptitle"></h2>
+    <p id="pbody"></p>
+    <div id="features"></div>
+  </div>
+  <div id="help">Drag to look around · scroll to zoom<br>Click a district · keys 1–5 · space = tour</div>
+  <div id="nav">
+    <div id="chapters"></div>
+    <div class="sep"></div>
+    <button id="tour">▶ Play tour</button>
+    <label>Depth <input id="depth" type="range" min="0" max="2" step="0.05" value="1"></label>
+    <button id="mode" class="hidden">3D</button>
+  </div>
+  <div id="foot">Unofficial concept demo built with DisplayXR. Not affiliated with or endorsed by e&amp;. Scenarios and figures are illustrative.</div>
+</div>
+<div id="loading">Loading…</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
